@@ -1,0 +1,28 @@
+{
+  "name": "m5-pixel-perfect-ronda",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Landing de RONDA, un temporizador de asaltos inventado. Práctica M5 · Pixel Perfect (Tailwind CSS v4).",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:contrast": "node scripts/contrast.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "culori": "^4.0.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/anton": "^5.3.1"
+  }
+}
