@@ -1,1 +1,201 @@
+/*
+ * RONDA · sistema de diseño
+ * Configuración CSS-first de Tailwind CSS v4: no hay tailwind.config.js.
+ * Todo el sistema (color, tipografía, espaciado, sombras, animaciones) vive en @theme.
+ */
 @import "tailwindcss";
+
+/* Fuentes autoalojadas (paquetes npm de Fontsource, sin peticiones a terceros) */
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/*
+ * Modo oscuro por clase (.dark en <html>) en vez de por media query:
+ * así el usuario puede elegir con el botón y la elección persiste.
+ * La preferencia del sistema se usa solo como valor inicial (ver index.html).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---------- Tipografía ---------- */
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  --text-cartel: 3.5rem;
+  --text-cartel--line-height: 0.92;
+  --text-cartel-lg: 6.5rem;
+  --text-cartel-lg--line-height: 0.88;
+  --text-reloj: 4.5rem;
+  --text-reloj--line-height: 1;
+
+  --tracking-cartel: 0.01em;
+  --tracking-etiqueta: 0.18em;
+
+  /* ---------- Color ----------
+   * lona     = neutros cálidos (la lona del ring, el papel de un cartel)
+   * sangre   = acento principal (esquina roja)
+   * campana  = acento secundario (el latón de la campana)
+   * Se borran los colores por defecto para que solo exista esta paleta.
+   */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-lona-50: oklch(0.975 0.012 85);
+  --color-lona-100: oklch(0.945 0.018 85);
+  --color-lona-200: oklch(0.89 0.022 80);
+  --color-lona-300: oklch(0.8 0.024 75);
+  --color-lona-400: oklch(0.66 0.024 70);
+  --color-lona-500: oklch(0.54 0.022 65);
+  --color-lona-600: oklch(0.45 0.02 60);
+  --color-lona-700: oklch(0.37 0.018 55);
+  --color-lona-800: oklch(0.27 0.014 50);
+  --color-lona-900: oklch(0.2 0.01 45);
+  --color-lona-950: oklch(0.15 0.008 40);
+
+  --color-sangre-300: oklch(0.78 0.12 28);
+  --color-sangre-400: oklch(0.71 0.17 28);
+  --color-sangre-500: oklch(0.63 0.21 28);
+  --color-sangre-600: oklch(0.55 0.21 28);
+  --color-sangre-700: oklch(0.47 0.18 28);
+  --color-sangre-800: oklch(0.39 0.15 28);
+  --color-sangre-900: oklch(0.3 0.11 28);
+
+  --color-campana-200: oklch(0.93 0.07 92);
+  --color-campana-300: oklch(0.87 0.12 88);
+  --color-campana-400: oklch(0.81 0.15 82);
+  --color-campana-500: oklch(0.74 0.15 75);
+  --color-campana-600: oklch(0.62 0.13 70);
+
+  /* ---------- Espaciado y medidas ---------- */
+  --spacing-margen: 1.25rem; /* margen lateral en móvil */
+  --spacing-margen-md: 2rem; /* margen lateral desde tablet */
+  --spacing-seccion: 4.5rem; /* separación vertical entre secciones (móvil) */
+  --spacing-seccion-lg: 7rem; /* ... en escritorio */
+  --container-pagina: 72rem; /* ancho máximo del contenido */
+  --container-texto: 38rem; /* medida cómoda de lectura */
+
+  /* ---------- Bordes y sombras ----------
+   * Estética de cartel: esquinas casi rectas y sombras "de golpe" (sin desenfoque).
+   */
+  --radius-tarjeta: 0.375rem;
+  --shadow-golpe: 5px 5px 0 0 var(--color-lona-950);
+  --shadow-golpe-lg: 9px 9px 0 0 var(--color-lona-950);
+
+  /* ---------- Movimiento (BONUS) ---------- */
+  --ease-golpe: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+
+  --animate-entrada: entrada 700ms var(--ease-golpe) both;
+  --animate-entrada-lateral: entrada-lateral 800ms var(--ease-golpe) both;
+  --animate-cinta: cinta 40s linear infinite;
+  --animate-latido: latido 1s ease-in-out infinite;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes entrada-lateral {
+    from {
+      opacity: 0;
+      transform: translateX(2.5rem) rotate(2deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes latido {
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
+
+/* ---------- Utilidades propias ---------- */
+
+/* Contenedor de página: centra, limita el ancho y aplica el margen lateral del sistema */
+@utility envoltorio {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-pagina);
+  padding-inline: var(--spacing-margen);
+
+  @variant md {
+    padding-inline: var(--spacing-margen-md);
+  }
+}
+
+/* Retraso escalonado para las animaciones de entrada: retraso-150 = 150 ms */
+@utility retraso-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* Cinta diagonal tipo venda de boxeo */
+@utility rayado {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-campana-400) 0 14px,
+    var(--color-lona-950) 14px 28px
+  );
+}
+
+/* Trama de puntos de cartel impreso (decorativa) */
+@utility trama {
+  background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Deja sitio a la cabecera fija al saltar a un ancla */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background-color: var(--color-campana-300);
+    color: var(--color-lona-950);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sangre-600);
+    outline-offset: 3px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-campana-300);
+  }
+}
