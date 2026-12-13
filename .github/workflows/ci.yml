@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tailwind v4 CSS-first (sin tailwind.config.*)
+        run: "! ls tailwind.config.* 2>/dev/null"
+      - run: npm run check:contrast
+      - run: npm run build

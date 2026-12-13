@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RONDA · El temporizador de asaltos para tu gimnasio</title>
+    <meta
+      name="description"
+      content="RONDA es un temporizador de asaltos de pared para gimnasios de boxeo, kickboxing y MMA. Producto inventado para la práctica M5 · Pixel Perfect."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f8f4ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16120f" media="(prefers-color-scheme: dark)" />
+    <!--
+      Se aplica el tema antes de pintar para evitar el parpadeo (FOUC):
+      1) la elección guardada, 2) si no hay, la preferencia del sistema.
+    -->
+    <script>
+      ;(() => {
+        const guardado = localStorage.getItem('tema')
+        const oscuro = guardado
+          ? guardado === 'oscuro'
+          : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', oscuro)
+      })()
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body
+    class="bg-lona-50 font-sans text-lona-950 antialiased transition-colors duration-300 dark:bg-lona-950 dark:text-lona-100"
+  >
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-tarjeta focus:bg-sangre-700 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+      >Saltar al contenido</a
+    >
+
+    <!-- ============ CABECERA ============ -->
+    <header
+      class="sticky top-0 z-40 border-b-2 border-lona-950 bg-lona-50/90 backdrop-blur dark:border-lona-800 dark:bg-lona-950/90"
+    >
+      <div class="envoltorio flex h-16 items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-2" aria-label="RONDA, inicio">
+          <span
+            class="grid size-9 place-items-center rounded-full bg-sangre-600 font-display text-lg text-white"
+            aria-hidden="true"
+            >R</span
+          >
+          <span class="font-display text-2xl tracking-cartel uppercase">Ronda</span>
+        </a>
+
+        <nav aria-label="Principal" class="hidden md:block">
+          <ul class="flex items-center gap-6 text-sm font-semibold">
+            <li><a class="underline-offset-4 hover:underline" href="#como-funciona">Cómo funciona</a></li>
+            <li><a class="underline-offset-4 hover:underline" href="#modos">Modos</a></li>
+            <li><a class="underline-offset-4 hover:underline" href="#precios">Precios</a></li>
+            <li><a class="underline-offset-4 hover:underline" href="#preguntas">Preguntas</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-tema
+            aria-pressed="false"
+            class="grid size-10 place-items-center rounded-full border-2 border-lona-950 transition hover:bg-lona-950 hover:text-lona-50 dark:border-lona-300 dark:hover:bg-lona-100 dark:hover:text-lona-950"
+          >
+            <span class="sr-only">Modo oscuro</span>
+            <!-- Luna (tema claro) -->
+            <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+            <!-- Sol (tema oscuro) -->
+            <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          </button>
+
+          <a
+            href="#reservar"
+            class="hidden rounded-tarjeta bg-sangre-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-sangre-700 sm:inline-block"
+            >Reservar</a
+          >
+
+          <button
+            type="button"
+            data-menu
+            aria-expanded="false"
+            aria-controls="menu-movil"
+            class="grid size-10 place-items-center rounded-full border-2 border-lona-950 md:hidden dark:border-lona-300"
+          >
+            <span class="sr-only">Abrir menú</span>
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="menu-movil" aria-label="Principal (móvil)" hidden class="border-t-2 border-lona-950 md:hidden dark:border-lona-800">
+        <ul class="envoltorio flex flex-col py-2 font-display text-2xl uppercase">
+          <li><a class="block py-3" href="#como-funciona">Cómo funciona</a></li>
+          <li><a class="block py-3" href="#modos">Modos</a></li>
+          <li><a class="block py-3" href="#precios">Precios</a></li>
+          <li><a class="block py-3" href="#preguntas">Preguntas</a></li>
+          <li><a class="block py-3 text-sangre-700 dark:text-sangre-400" href="#reservar">Reservar</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <!-- ============ HÉROE ============ -->
+      <section aria-labelledby="titulo-heroe" class="overflow-x-clip">
+        <div
+          class="envoltorio grid grid-cols-1 items-center gap-12 py-seccion lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-seccion-lg"
+        >
+          <div class="flex flex-col items-start gap-6">
+            <p
+              class="rounded-full bg-lona-950 px-3 py-1 text-xs font-bold tracking-etiqueta text-campana-300 uppercase motion-safe:animate-entrada dark:bg-campana-300 dark:text-lona-950"
+            >
+              Temporizador de asaltos<span class="hidden sm:inline"> · Hecho para gimnasios</span>
+            </p>
+
+            <h1
+              id="titulo-heroe"
+              class="font-display text-cartel tracking-cartel uppercase motion-safe:animate-entrada motion-safe:retraso-100 sm:text-7xl lg:text-cartel-lg"
+            >
+              Que suene
+              <span class="block text-sangre-600 dark:text-sangre-400">la campana.</span>
+            </h1>
+
+            <p
+              class="max-w-texto text-lg text-lona-700 motion-safe:animate-entrada motion-safe:retraso-200 dark:text-lona-300"
+            >
+              RONDA es un panel de pared que lleva los asaltos, los descansos y las rotaciones de
+              sparring de toda la sala. Lo programas desde el móvil en diez segundos y te olvidas del
+              cronómetro: tú corriges guardias, él toca la campana.
+            </p>
+
+            <div
+              class="flex w-full flex-col gap-3 motion-safe:animate-entrada motion-safe:retraso-300 sm:w-auto sm:flex-row"
+            >
+              <a
+                href="#reservar"
+                class="rounded-tarjeta border-2 border-lona-950 bg-sangre-600 px-6 py-3 text-center font-bold text-white shadow-golpe transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none dark:border-sangre-600 dark:shadow-sangre-900"
+                >Reservar el mío · 249 €</a
+              >
+              <a
+                href="#como-funciona"
+                class="rounded-tarjeta border-2 border-lona-950 px-6 py-3 text-center font-bold transition hover:bg-lona-950 hover:text-lona-50 dark:border-lona-300 dark:hover:bg-lona-100 dark:hover:text-lona-950"
+                >Ver cómo funciona</a
+              >
+            </div>
+
+            <dl
+              class="grid w-full grid-cols-3 divide-x-2 divide-lona-950 border-y-2 border-lona-950 motion-safe:animate-entrada motion-safe:retraso-400 dark:divide-lona-800 dark:border-lona-800"
+            >
+              <div class="flex flex-col-reverse gap-1 py-4 pr-3">
+                <dt class="text-xs text-lona-700 dark:text-lona-300">asalto clásico</dt>
+                <dd class="font-mono text-2xl font-bold sm:text-3xl">3+1</dd>
+              </div>
+              <div class="flex flex-col-reverse gap-1 px-3 py-4">
+                <dt class="text-xs text-lona-700 dark:text-lona-300">modos</dt>
+                <dd class="font-mono text-2xl font-bold sm:text-3xl">12</dd>
+              </div>
+              <div class="flex flex-col-reverse gap-1 py-4 pl-3">
+                <dt class="text-xs text-lona-700 dark:text-lona-300">metros de visión</dt>
+                <dd class="font-mono text-2xl font-bold sm:text-3xl">25</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!--
+            Maqueta del panel hecha con Grid. Los elementos decorativos se apilan en la
+            misma celda (col-start-1 row-start-1) en lugar de usar position: absolute.
+          -->
+          <div class="grid grid-cols-1 motion-safe:animate-entrada-lateral motion-safe:retraso-300">
+            <div
+              class="trama col-start-1 row-start-1 translate-x-2 translate-y-2 sm:translate-x-4 sm:translate-y-4 rounded-tarjeta text-sangre-600 dark:text-sangre-700"
+              aria-hidden="true"
+            ></div>
+            <figure
+              class="z-10 col-start-1 row-start-1 grid grid-cols-1 gap-5 rounded-tarjeta border-2 border-lona-950 bg-lona-950 p-5 text-lona-100 shadow-golpe-lg sm:p-7 dark:border-lona-700 dark:bg-lona-900 dark:shadow-sangre-700"
+              role="img"
+              aria-label="Pantalla de RONDA durante el asalto 3 de 6, con 2 minutos y 47 segundos restantes"
+            >
+              <div class="flex items-center justify-between font-mono text-xs tracking-etiqueta uppercase" aria-hidden="true">
+                <span class="flex items-center gap-2 text-campana-300">
+                  <span class="size-2.5 rounded-full bg-sangre-500 motion-safe:animate-latido"></span>
+                  Trabajo
+                </span>
+                <span class="text-lona-300">Asalto <span data-asalto>3</span>/6</span>
+              </div>
+
+              <p
+                class="text-center font-mono text-reloj font-bold tabular-nums sm:text-8xl"
+                aria-hidden="true"
+                data-reloj
+              >
+                02:47
+              </p>
+
+              <ol class="grid grid-cols-6 gap-1.5" aria-hidden="true">
+                <li class="h-2 rounded-full bg-sangre-500"></li>
+                <li class="h-2 rounded-full bg-sangre-500"></li>
+                <li class="h-2 rounded-full bg-campana-400"></li>
+                <li class="h-2 rounded-full bg-lona-700"></li>
+                <li class="h-2 rounded-full bg-lona-700"></li>
+                <li class="h-2 rounded-full bg-lona-700"></li>
+              </ol>
+
+              <div class="rayado h-3 rounded-full" aria-hidden="true"></div>
+
+              <div class="flex items-center justify-between text-sm" aria-hidden="true">
+                <span class="text-lona-300">Siguiente</span>
+                <span class="font-semibold">Descanso · 1:00</span>
+              </div>
+
+              <figcaption class="sr-only">Maqueta de la pantalla del panel RONDA.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CINTA ============ -->
+      <div class="overflow-hidden border-y-2 border-lona-950 bg-campana-400 py-3 text-lona-950 dark:border-lona-800" aria-hidden="true">
+        <div class="flex w-max gap-8 font-display text-xl uppercase motion-safe:animate-cinta">
+          <!-- El contenido se repite dos veces para que el bucle sea continuo -->
+          <span>Boxeo</span><span>★</span><span>Kickboxing</span><span>★</span><span>Muay thai</span><span>★</span><span>MMA</span><span>★</span><span>Tabata</span><span>★</span><span>Circuitos</span><span>★</span><span>Sparring rotativo</span><span>★</span><span>Defensa personal</span><span>★</span>
+          <span>Boxeo</span><span>★</span><span>Kickboxing</span><span>★</span><span>Muay thai</span><span>★</span><span>MMA</span><span>★</span><span>Tabata</span><span>★</span><span>Circuitos</span><span>★</span><span>Sparring rotativo</span><span>★</span><span>Defensa personal</span><span>★</span>
+        </div>
+      </div>
+
+      <!-- ============ CÓMO FUNCIONA ============ -->
+      <section id="como-funciona" aria-labelledby="titulo-como" class="py-seccion lg:py-seccion-lg">
+        <div class="envoltorio flex flex-col gap-12">
+          <header class="flex max-w-texto flex-col gap-4">
+            <p class="text-sm font-bold tracking-etiqueta text-sangre-700 uppercase dark:text-sangre-400">Cómo funciona</p>
+            <h2 id="titulo-como" class="font-display text-5xl tracking-cartel uppercase md:text-6xl">
+              Tres pasos. Ni uno más.
+            </h2>
+          </header>
+
+          <ol class="grid gap-6 md:grid-cols-3">
+            <li class="flex flex-col gap-4 border-t-4 border-lona-950 pt-6 dark:border-lona-300">
+              <span class="font-mono text-sm font-bold text-sangre-700 dark:text-sangre-400">01</span>
+              <h3 class="font-display text-3xl uppercase">Cuélgalo</h3>
+              <p class="text-lona-700 dark:text-lona-300">
+                Dos tornillos y un enchufe. El panel de 60 cm se lee desde la otra punta de la sala y
+                la campana se oye por encima de la música.
+              </p>
+            </li>
+            <li class="flex flex-col gap-4 border-t-4 border-lona-950 pt-6 dark:border-lona-300">
+              <span class="font-mono text-sm font-bold text-sangre-700 dark:text-sangre-400">02</span>
+              <h3 class="font-display text-3xl uppercase">Programa la clase</h3>
+              <p class="text-lona-700 dark:text-lona-300">
+                Desde la app eliges asaltos, descansos y avisos de "últimos 10 segundos". Guarda tus
+                sesiones y repítelas con un toque.
+              </p>
+            </li>
+            <li class="flex flex-col gap-4 border-t-4 border-sangre-600 pt-6">
+              <span class="font-mono text-sm font-bold text-sangre-700 dark:text-sangre-400">03</span>
+              <h3 class="font-display text-3xl uppercase">Suelta el móvil</h3>
+              <p class="text-lona-700 dark:text-lona-300">
+                RONDA funciona sin wifi una vez programado. Pausa y reanuda con el mando de pulsera,
+                sin quitarte los guantes.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ MODOS (bento) ============ -->
+      <section
+        id="modos"
+        aria-labelledby="titulo-modos"
+        class="border-y-2 border-lona-950 bg-lona-100 py-seccion lg:py-seccion-lg dark:border-lona-800 dark:bg-lona-900"
+      >
+        <div class="envoltorio flex flex-col gap-12">
+          <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div class="flex max-w-texto flex-col gap-4">
+              <p class="text-sm font-bold tracking-etiqueta text-sangre-700 uppercase dark:text-sangre-400">Modos</p>
+              <h2 id="titulo-modos" class="font-display text-5xl tracking-cartel uppercase md:text-6xl">
+                Un reloj para cada clase
+              </h2>
+            </div>
+            <p class="max-w-sm text-lona-700 dark:text-lona-300">
+              Doce modos de serie. Estos son los que más se usan en los gimnasios de prueba.
+            </p>
+          </header>
+
+          <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+            <li
+              class="flex flex-col justify-between gap-10 rounded-tarjeta border-2 border-lona-950 bg-sangre-600 p-6 text-white sm:col-span-2 lg:row-span-2 dark:border-sangre-600 dark:bg-sangre-800"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-display text-4xl uppercase md:text-5xl">Sparring rotativo</h3>
+                <span class="rounded-full bg-lona-950 px-3 py-1 text-xs font-bold tracking-etiqueta text-campana-300 uppercase">Estrella</span>
+              </div>
+              <div class="flex flex-col gap-6">
+                <p class="max-w-md text-lg">
+                  Metes los nombres y RONDA hace los cruces: quién pega con quién, quién descansa y en
+                  qué esquina. Al sonar la campana, la pantalla enseña las nuevas parejas.
+                </p>
+                <ul class="grid gap-2 font-mono text-sm sm:grid-cols-2" aria-label="Ejemplo de parejas">
+                  <li class="rounded-tarjeta bg-black/25 px-3 py-2">Lucía × Andrés</li>
+                  <li class="rounded-tarjeta bg-black/25 px-3 py-2">Mar × Ibrahim</li>
+                  <li class="rounded-tarjeta bg-black/25 px-3 py-2">Dani × Rocío</li>
+                  <li class="rounded-tarjeta bg-black/25 px-3 py-2">Toni · descansa</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="flex flex-col gap-3 rounded-tarjeta border-2 border-lona-950 bg-lona-50 p-6 dark:border-lona-700 dark:bg-lona-950">
+              <span class="font-mono text-sm font-bold text-sangre-700 dark:text-sangre-400">3:00 / 1:00</span>
+              <h3 class="font-display text-2xl uppercase">Boxeo clásico</h3>
+              <p class="text-lona-700 dark:text-lona-300">Asaltos y descansos de reglamento, con aviso a 10 segundos.</p>
+            </li>
+
+            <li class="flex flex-col gap-3 rounded-tarjeta border-2 border-lona-950 bg-lona-50 p-6 dark:border-lona-700 dark:bg-lona-950">
+              <span class="font-mono text-sm font-bold text-sangre-700 dark:text-sangre-400">20 s / 10 s</span>
+              <h3 class="font-display text-2xl uppercase">Tabata</h3>
+              <p class="text-lona-700 dark:text-lona-300">Ocho rondas que se hacen eternas. Cuenta atrás gigante.</p>
+            </li>
+
+            <li class="flex flex-col gap-3 rounded-tarjeta border-2 border-lona-950 bg-campana-400 p-6 text-lona-950 dark:border-campana-400">
+              <span class="font-mono text-sm font-bold">Estaciones</span>
+              <h3 class="font-display text-2xl uppercase">Circuito</h3>
+              <p>Saco, comba, pera, suelo… y RONDA dice a quién le toca cada estación.</p>
+            </li>
+
+            <li class="flex flex-col gap-3 rounded-tarjeta border-2 border-lona-950 bg-lona-950 p-6 text-lona-100 dark:border-lona-700 dark:bg-lona-800">
+              <span class="font-mono text-sm font-bold text-campana-300">Sin pantalla</span>
+              <h3 class="font-display text-2xl uppercase">Solo campana</h3>
+              <p class="text-lona-300 dark:text-lona-200">Para clases con poca luz o competiciones: solo sonido y luz ámbar.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ FICHA TÉCNICA ============ -->
+      <section aria-labelledby="titulo-ficha" class="py-seccion lg:py-seccion-lg">
+        <div class="envoltorio grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+          <header class="flex flex-col gap-4 lg:sticky lg:top-24">
+            <p class="text-sm font-bold tracking-etiqueta text-sangre-700 uppercase dark:text-sangre-400">Ficha técnica</p>
+            <h2 id="titulo-ficha" class="font-display text-5xl tracking-cartel uppercase md:text-6xl">
+              Hecho para recibir golpes
+            </h2>
+            <p class="max-w-texto text-lona-700 dark:text-lona-300">
+              Un balonazo, una comba que se escapa, sudor y polvo de magnesio. RONDA aguanta lo que
+              aguanta tu sala.
+            </p>
+          </header>
+
+          <dl class="grid gap-px overflow-hidden rounded-tarjeta border-2 border-lona-950 bg-lona-950 sm:grid-cols-2 dark:border-lona-700 dark:bg-lona-700">
+            <div class="flex flex-col gap-1 bg-lona-50 p-5 dark:bg-lona-950">
+              <dt class="text-sm text-lona-700 dark:text-lona-300">Pantalla</dt>
+              <dd class="font-semibold">LED de 60 × 25 cm, legible a 25 m</dd>
+            </div>
+            <div class="flex flex-col gap-1 bg-lona-50 p-5 dark:bg-lona-950">
+              <dt class="text-sm text-lona-700 dark:text-lona-300">Sonido</dt>
+              <dd class="font-semibold">Campana de 95 dB con volumen ajustable</dd>
+            </div>
+            <div class="flex flex-col gap-1 bg-lona-50 p-5 dark:bg-lona-950">
+              <dt class="text-sm text-lona-700 dark:text-lona-300">Carcasa</dt>
+              <dd class="font-semibold">Aluminio y frontal de policarbonato</dd>
+            </div>
+            <div class="flex flex-col gap-1 bg-lona-50 p-5 dark:bg-lona-950">
+              <dt class="text-sm text-lona-700 dark:text-lona-300">Conexión</dt>
+              <dd class="font-semibold">Bluetooth para programar; funciona sin red</dd>
+            </div>
+            <div class="flex flex-col gap-1 bg-lona-50 p-5 dark:bg-lona-950">
+              <dt class="text-sm text-lona-700 dark:text-lona-300">Mando</dt>
+              <dd class="font-semibold">Pulsera con dos botones, se usa con guantes</dd>
+            </div>
+            <div class="flex flex-col gap-1 bg-lona-50 p-5 dark:bg-lona-950">
+              <dt class="text-sm text-lona-700 dark:text-lona-300">Garantía</dt>
+              <dd class="font-semibold">3 años, también contra golpes</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIOS ============ -->
+      <section aria-labelledby="titulo-voces" class="bg-lona-950 py-seccion text-lona-100 lg:py-seccion-lg dark:border-y-2 dark:border-lona-800 dark:bg-lona-900">
+        <div class="envoltorio flex flex-col gap-12">
+          <h2 id="titulo-voces" class="max-w-texto font-display text-5xl tracking-cartel uppercase md:text-6xl">
+            Lo dicen <span class="text-campana-300">desde la esquina</span>
+          </h2>
+
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <figure class="flex flex-col justify-between gap-6 rounded-tarjeta border-2 border-lona-700 p-6">
+              <blockquote class="text-lg">
+                «Antes perdía un minuto por asalto mirando el móvil. Ahora miro a mis alumnos.»
+              </blockquote>
+              <figcaption class="flex flex-col text-sm">
+                <span class="font-bold">Marta R.</span>
+                <span class="text-lona-300">Entrenadora · Club de boxeo de barrio (ficticio)</span>
+              </figcaption>
+            </figure>
+            <figure class="flex flex-col justify-between gap-6 rounded-tarjeta border-2 border-lona-700 p-6">
+              <blockquote class="text-lg">
+                «El sparring rotativo nos ha quitado las discusiones de quién va con quién.»
+              </blockquote>
+              <figcaption class="flex flex-col text-sm">
+                <span class="font-bold">Joel P.</span>
+                <span class="text-lona-300">Kickboxing amateur (ficticio)</span>
+              </figcaption>
+            </figure>
+            <figure class="flex flex-col justify-between gap-6 rounded-tarjeta border-2 border-campana-400 bg-campana-400 p-6 text-lona-950 md:col-span-2 lg:col-span-1">
+              <blockquote class="text-lg font-semibold">
+                «Le dio un balonazo el primer día. Sigue ahí, contando.»
+              </blockquote>
+              <figcaption class="flex flex-col text-sm">
+                <span class="font-bold">Nerea G.</span>
+                <span>Gimnasio de MMA (ficticio)</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRECIOS ============ -->
+      <section id="precios" aria-labelledby="titulo-precios" class="py-seccion lg:py-seccion-lg">
+        <div class="envoltorio flex flex-col gap-12">
+          <header class="flex max-w-texto flex-col gap-4">
+            <p class="text-sm font-bold tracking-etiqueta text-sangre-700 uppercase dark:text-sangre-400">Precios</p>
+            <h2 id="titulo-precios" class="font-display text-5xl tracking-cartel uppercase md:text-6xl">Elige tu esquina</h2>
+            <p class="text-lona-700 dark:text-lona-300">Pago único. La app es gratis y sin suscripción.</p>
+          </header>
+
+          <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-center">
+            <li class="flex flex-col gap-6 rounded-tarjeta border-2 border-lona-950 p-6 dark:border-lona-700">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-display text-3xl uppercase">Esquina</h3>
+                <p class="text-lona-700 dark:text-lona-300">Para entrenar en casa o en un local pequeño.</p>
+              </div>
+              <p class="flex items-baseline gap-1"><span class="font-mono text-5xl font-bold">149</span><span class="text-lona-700 dark:text-lona-300">€</span></p>
+              <ul class="flex flex-col gap-2 text-sm">
+                <li class="flex gap-2"><span class="text-sangre-700 dark:text-sangre-400" aria-hidden="true">✓</span>Pantalla de 40 cm</li>
+                <li class="flex gap-2"><span class="text-sangre-700 dark:text-sangre-400" aria-hidden="true">✓</span>6 modos</li>
+                <li class="flex gap-2"><span class="text-sangre-700 dark:text-sangre-400" aria-hidden="true">✓</span>App para 1 entrenador</li>
+              </ul>
+              <a href="#reservar" class="mt-auto rounded-tarjeta border-2 border-lona-950 px-4 py-3 text-center font-bold transition hover:bg-lona-950 hover:text-lona-50 dark:border-lona-300 dark:hover:bg-lona-100 dark:hover:text-lona-950">Reservar Esquina</a>
+            </li>
+
+            <li class="flex flex-col gap-6 rounded-tarjeta border-2 border-lona-950 bg-lona-950 p-6 text-lona-100 shadow-golpe-lg shadow-sangre-600 lg:py-10 dark:border-sangre-600 dark:bg-lona-900">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-3xl uppercase">Sala</h3>
+                  <span class="rounded-full bg-campana-300 px-3 py-1 text-xs font-bold tracking-etiqueta text-lona-950 uppercase">El más pedido</span>
+                </div>
+                <p class="text-lona-300">Para gimnasios con clases de grupo.</p>
+              </div>
+              <p class="flex items-baseline gap-1"><span class="font-mono text-5xl font-bold">249</span><span class="text-lona-300">€</span></p>
+              <ul class="flex flex-col gap-2 text-sm">
+                <li class="flex gap-2"><span class="text-campana-300" aria-hidden="true">✓</span>Pantalla de 60 cm y campana de 95 dB</li>
+                <li class="flex gap-2"><span class="text-campana-300" aria-hidden="true">✓</span>Los 12 modos, sparring rotativo incluido</li>
+                <li class="flex gap-2"><span class="text-campana-300" aria-hidden="true">✓</span>App para 5 entrenadores</li>
+                <li class="flex gap-2"><span class="text-campana-300" aria-hidden="true">✓</span>Mando de pulsera</li>
+              </ul>
+              <a href="#reservar" class="mt-auto rounded-tarjeta bg-sangre-600 px-4 py-3 text-center font-bold text-white transition hover:bg-sangre-700">Reservar Sala</a>
+            </li>
+
+            <li class="flex flex-col gap-6 rounded-tarjeta border-2 border-lona-950 p-6 md:col-span-2 lg:col-span-1 dark:border-lona-700">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-display text-3xl uppercase">Velada</h3>
+                <p class="text-lona-700 dark:text-lona-300">Para clubes que organizan eventos y competiciones.</p>
+              </div>
+              <p class="flex items-baseline gap-1"><span class="font-mono text-5xl font-bold">590</span><span class="text-lona-700 dark:text-lona-300">€</span></p>
+              <ul class="flex flex-col gap-2 text-sm">
+                <li class="flex gap-2"><span class="text-sangre-700 dark:text-sangre-400" aria-hidden="true">✓</span>Dos paneles sincronizados</li>
+                <li class="flex gap-2"><span class="text-sangre-700 dark:text-sangre-400" aria-hidden="true">✓</span>Marcador de esquinas roja y azul</li>
+                <li class="flex gap-2"><span class="text-sangre-700 dark:text-sangre-400" aria-hidden="true">✓</span>Entrenadores ilimitados</li>
+              </ul>
+              <a href="#reservar" class="mt-auto rounded-tarjeta border-2 border-lona-950 px-4 py-3 text-center font-bold transition hover:bg-lona-950 hover:text-lona-50 dark:border-lona-300 dark:hover:bg-lona-100 dark:hover:text-lona-950">Reservar Velada</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PREGUNTAS ============ -->
+      <section
+        id="preguntas"
+        aria-labelledby="titulo-preguntas"
+        class="border-t-2 border-lona-950 bg-lona-100 py-seccion lg:py-seccion-lg dark:border-lona-800 dark:bg-lona-900"
+      >
+        <div class="envoltorio grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <h2 id="titulo-preguntas" class="font-display text-5xl tracking-cartel uppercase md:text-6xl">Preguntas</h2>
+
+          <div class="flex flex-col divide-y-2 divide-lona-950 border-y-2 border-lona-950 dark:divide-lona-700 dark:border-lona-700">
+            <details class="group py-5" name="faq">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                ¿Necesito wifi en el gimnasio?
+                <span class="font-mono text-2xl text-sangre-700 transition group-open:rotate-45 dark:text-sangre-400" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-lona-700 dark:text-lona-300">
+                No. Programas la sesión por Bluetooth desde el móvil y el panel la guarda. A partir de
+                ahí funciona solo.
+              </p>
+            </details>
+            <details class="group py-5" name="faq">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                ¿Se oye con la música alta?
+                <span class="font-mono text-2xl text-sangre-700 transition group-open:rotate-45 dark:text-sangre-400" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-lona-700 dark:text-lona-300">
+                La campana llega a 95 dB y además el panel parpadea en ámbar en cada cambio, para quien
+                lleve cascos o no oiga bien.
+              </p>
+            </details>
+            <details class="group py-5" name="faq">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                ¿Puedo devolverlo?
+                <span class="font-mono text-2xl text-sangre-700 transition group-open:rotate-45 dark:text-sangre-400" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-lona-700 dark:text-lona-300">
+                Tienes 30 días para probarlo en tu sala. Si no te convence, lo recogemos sin coste.
+              </p>
+            </details>
+            <details class="group py-5" name="faq">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                ¿RONDA existe de verdad?
+                <span class="font-mono text-2xl text-sangre-700 transition group-open:rotate-45 dark:text-sangre-400" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 max-w-texto text-lona-700 dark:text-lona-300">
+                No. Es un producto inventado para una práctica de maquetación con Tailwind CSS. Los
+                precios, especificaciones y testimonios son ficticios.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LLAMADA FINAL ============ -->
+      <section id="reservar" aria-labelledby="titulo-reservar" class="rayado py-seccion lg:py-seccion-lg">
+        <div class="envoltorio">
+          <div
+            class="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-tarjeta border-2 border-lona-950 bg-lona-50 px-6 py-10 text-center shadow-golpe-lg md:px-12 dark:border-lona-700 dark:bg-lona-950 dark:shadow-sangre-700"
+          >
+            <h2 id="titulo-reservar" class="font-display text-5xl tracking-cartel uppercase md:text-6xl">
+              Primer asalto: <span class="text-sangre-600 dark:text-sangre-400">marzo</span>
+            </h2>
+            <p class="max-w-texto text-lona-700 dark:text-lona-300">
+              Fabricamos la primera tanda en marzo. Déjanos tu correo y te avisamos antes que a nadie.
+            </p>
+
+            <form class="flex w-full max-w-md flex-col gap-3 sm:flex-row" data-reserva novalidate>
+              <label for="correo" class="sr-only">Correo electrónico</label>
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="tu@gimnasio.es"
+                aria-describedby="estado-reserva"
+                class="min-w-0 flex-1 rounded-tarjeta border-2 border-lona-950 bg-white px-4 py-3 text-lona-950 placeholder:text-lona-600 dark:border-lona-500 dark:bg-lona-900 dark:text-lona-100 dark:placeholder:text-lona-400"
+              />
+              <button
+                type="submit"
+                class="rounded-tarjeta border-2 border-lona-950 bg-sangre-600 px-6 py-3 font-bold text-white transition hover:bg-sangre-700 dark:border-sangre-600"
+              >
+                Avisadme
+              </button>
+            </form>
+            <p id="estado-reserva" class="min-h-6 text-sm font-semibold" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PIE ============ -->
+    <footer class="border-t-2 border-lona-950 py-10 dark:border-lona-800">
+      <div class="envoltorio flex flex-col gap-6 text-sm md:flex-row md:items-center md:justify-between">
+        <p class="font-display text-2xl tracking-cartel uppercase">Ronda</p>
+        <p class="max-w-texto text-lona-700 dark:text-lona-300">
+          Producto inventado para la práctica M5 · Pixel Perfect. Maquetado con Tailwind CSS v4.
+        </p>
+        <a href="#" class="font-semibold whitespace-nowrap underline underline-offset-4">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
